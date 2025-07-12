@@ -1,0 +1,95 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/tarefas":
+    get:
+      summary: listar tarefas
+      tags:
+      - Tarefas
+      responses:
+        '200':
+          description: sucesso
+    post:
+      summary: criar tarefa
+      tags:
+      - Tarefas
+      parameters: []
+      responses:
+        '201':
+          description: criado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descricao:
+                  type: string
+                concluida:
+                  type: boolean
+              required:
+              - titulo
+
+  "/tarefas/{id}":
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID da tarefa
+    put:
+      summary: atualizar tarefa
+      tags:
+      - Tarefas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descricao:
+                  type: string
+                concluida:
+                  type: boolean
+      responses:
+        '200':
+          description: tarefa atualizada
+    patch:
+      summary: atualizar tarefa parcialmente
+      tags:
+      - Tarefas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descricao:
+                  type: string
+                concluida:
+                  type: boolean
+      responses:
+        '200':
+          description: tarefa atualizada parcialmente
+    delete:
+      summary: remover tarefa
+      tags:
+      - Tarefas
+      responses:
+        '204':
+          description: tarefa removida
+servers:
+- url: http://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
