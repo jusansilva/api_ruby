@@ -2,7 +2,7 @@
 require 'swagger_helper'
 
 RSpec.describe 'Tarefas API', type: :request do
-  let(:'server') { 'http://localhost:3000' }
+  let(:server) { "http://localhost:3000" }
 
   path '/tarefas' do
     get('listar tarefas') do
